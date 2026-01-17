@@ -33,7 +33,6 @@ async function validateUser(req, res, next) {
             return res.status(400).send({ message: "Senha incorreta" });
         }
 
-        console.log("Usuário autenticado com sucesso");
         req.user = existUser;
         
     } catch (error) {
