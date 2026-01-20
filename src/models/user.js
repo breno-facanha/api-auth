@@ -1,5 +1,6 @@
 const { DataTypes } = require('sequelize');
 const sequelize = require('../config/database');
+const { ref } = require('process');
 
 const Users = sequelize.define('Users', {    
     id: {
@@ -22,7 +23,11 @@ const Users = sequelize.define('Users', {
     password: {
         type: DataTypes.STRING,
         allowNull: false,
-    }
+    },
+    refreshToken: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+    },
 });
 
 module.exports = Users;
