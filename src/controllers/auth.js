@@ -40,8 +40,6 @@ async function login(req, res) {
 async function refreshToken(req, res) {
     const { refreshToken } = req.body;
 
-    console.log("Refresh Token recebido:", refreshToken);
-
     if (!refreshToken) {
         return res.status(401).send({ message: "Refresh token não fornecido" });
     }
@@ -96,16 +94,12 @@ async function refreshToken(req, res) {
 function tokenValidation(req, res) {
     const token = req.headers['authorization'];
 
-    console.log("Token recebido:", token);
-
     if (!token) {
-        console.log("Nenhum token fornecido");
         return res.status(401).send({ message: "Token não fornecido" });
     }
 
     jwt.verify(token, process.env.JWT_SECRET, (err, decoded) => {
         if (err) {
-            console.log("Token inválido:", err.message);
             return res.status(403).send({ message: "Token inválido" });
         }
 
