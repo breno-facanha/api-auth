@@ -12,4 +12,8 @@ router.get('/validate-token',
     controllerAuth.tokenValidation
 );
 
+router.post('/refresh-token',
+    controllerAuth.refreshToken
+);
+
 module.exports = router;
